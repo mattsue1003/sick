@@ -1,225 +1,266 @@
-import React, { useState } from 'react';
-import { ChevronRight, RefreshCw, CheckCircle2, XCircle, Lightbulb, HeartPulse } from 'lucide-react';
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>感冒保健知識大挑戰 - 退休人士互動版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fffaf0;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-option:disabled {
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
 
-const App = () => {
-  const [gameState, setGameState] = useState('welcome'); // welcome, quiz, result
-  const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [score, setScore] = useState(0);
-  const [showExplanation, setShowExplanation] = useState(false);
-  const [selectedAnswer, setSelectedAnswer] = useState(null);
-
-  const questions = [
-    {
-      question: "麥盧卡蜂蜜為什麼比一般蜂蜜適合泡溫水？",
-      options: ["因為它比較甜", "因為它含有穩定的 MGO 殺菌成分", "因為它比較貴"],
-      correct: 1,
-      explanation: "麥盧卡蜂蜜含有 MGO（甲基乙二醛），這種成分較耐熱，即使泡溫熱水仍能保有殺菌效果，而一般蜂蜜的成分容易因熱失效。"
-    },
-    {
-      question: "想發揮大蒜最大的抗感冒效果，哪種吃法最好？",
-      options: ["生吃（如蒜泥）", "大蒜雞湯（煮熟吃）", "醃漬臘八蒜"],
-      correct: 0,
-      explanation: "大蒜中最有效的『大蒜素』非常怕熱。一旦煮熟，殺菌與抗病毒效果就會大幅減少，因此生吃效果最完整。"
-    },
-    {
-      question: "關於『薑』的功效，哪一個說法是正確的？",
-      options: ["薑粉比生薑更有效", "生薑（薑汁）效果比加熱過的好", "感冒後吃一週才有意義"],
-      correct: 1,
-      explanation: "研究顯示，新鮮的生薑含有較多抗氧化物，對於縮短病程或對抗特定病毒（如RSV）的效果比加熱過的好。"
-    },
-    {
-      question: "接骨木莓（Elderberry）最好在什麼時候吃效果最明顯？",
-      options: ["快感冒初期（剛有感覺時）", "感冒已經好了一半時", "感冒變嚴重到住院時"],
-      correct: 0,
-      explanation: "研究指出，在感冒初期食用接骨木莓，可以縮短約 2 到 4 天的病程，對流感病毒特別有效。"
-    },
-    {
-      question: "川貝枇杷膏之所以能止咳，主要是因為哪種成分？",
-      options: ["蜂蜜的甜味", "枇杷葉的味道", "川貝的生物鹼"],
-      correct: 2,
-      explanation: "真正的川貝含有生物鹼，能幫助喉嚨平滑肌放鬆、麻痺緊縮的肌肉，達到鎮定舒緩與止咳的效果。"
-    },
-    {
-      question: "關於保健食品與藥物的觀念，哪一個比較健康？",
-      options: ["保健食品可以完全取代藥物", "多吃各種保健食品絕對沒壞處", "生病還是要看醫生，保健食品僅供輔助"],
-      correct: 2,
-      explanation: "市售保健食品多數缺乏嚴謹的人體實驗，且法規監管較鬆。身體不適時，專業醫師的診斷與正規藥物才是康復的關鍵。"
-    }
-  ];
-
-  const handleAnswer = (index) => {
-    if (showExplanation) return;
-    setSelectedAnswer(index);
-    if (index === questions[currentQuestion].correct) {
-      setScore(score + 1);
-    }
-    setShowExplanation(true);
-  };
-
-  const nextQuestion = () => {
-    if (currentQuestion < questions.length - 1) {
-      setCurrentQuestion(currentQuestion + 1);
-      setShowExplanation(false);
-      setSelectedAnswer(null);
-    } else {
-      setGameState('result');
-    }
-  };
-
-  const restartGame = () => {
-    setGameState('welcome');
-    setCurrentQuestion(0);
-    setScore(0);
-    setShowExplanation(false);
-    setSelectedAnswer(null);
-  };
-
-  const WelcomeScreen = () => (
-    <div className="flex flex-col items-center justify-center p-8 text-center space-y-8 bg-white rounded-3xl shadow-xl">
-      <div className="bg-orange-100 p-6 rounded-full">
-        <HeartPulse size={80} className="text-orange-500" />
-      </div>
-      <h1 className="text-4xl font-bold text-gray-800">感冒保健知識大挑戰</h1>
-      <p className="text-2xl text-gray-600 leading-relaxed max-w-lg">
-        阿淇博士告訴我們，有些偏方是真的有道理的！<br/>
-        快來測試看看，您的感冒保健知識拿幾分？
-      </p>
-      <button 
-        onClick={() => setGameState('quiz')}
-        className="bg-orange-500 hover:bg-orange-600 text-white text-2xl font-bold py-6 px-12 rounded-full shadow-lg transition-transform hover:scale-105 active:scale-95"
-      >
-        開始挑戰
-      </button>
+    <div id="app" class="w-full max-w-3xl">
+        <!-- 內容會透過 JavaScript 動態渲染 -->
     </div>
-  );
 
-  const QuizScreen = () => {
-    const q = questions[currentQuestion];
-    return (
-      <div className="w-full max-w-3xl bg-white rounded-3xl shadow-2xl overflow-hidden">
-        {/* Progress Bar */}
-        <div className="bg-gray-100 h-4 w-full">
-          <div 
-            className="bg-orange-500 h-full transition-all duration-500" 
-            style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }}
-          ></div>
-        </div>
+    <script>
+        // 遊戲數據
+        const questions = [
+            {
+                question: "麥盧卡蜂蜜為什麼比一般蜂蜜適合泡溫水？",
+                options: ["因為它比較甜", "因為它含有穩定的 MGO 殺菌成分", "因為它比較貴"],
+                correct: 1,
+                explanation: "麥盧卡蜂蜜含有 MGO（甲基乙二醛），這種成分較耐熱，即使泡溫熱水仍能保有殺菌效果，而一般蜂蜜的成分容易因熱失效。"
+            },
+            {
+                question: "想發揮大蒜最大的抗感冒效果，哪種吃法最好？",
+                options: ["生吃（如蒜泥）", "大蒜雞湯（煮熟吃）", "醃漬臘八蒜"],
+                correct: 0,
+                explanation: "大蒜中最有效的『大蒜素』非常怕熱。一旦煮熟，殺菌與抗病毒效果就會大幅減少，因此生吃效果最完整。"
+            },
+            {
+                question: "關於『薑』的功效，哪一個說法是正確的？",
+                options: ["薑粉比生薑更有效", "生薑（薑汁）效果比加熱過的好", "感冒後吃一週才有意義"],
+                correct: 1,
+                explanation: "研究顯示，新鮮的生薑含有較多抗氧化物，對於縮短病程或對抗特定病毒（如RSV）的效果比加熱過的好。"
+            },
+            {
+                question: "接骨木莓（Elderberry）最好在什麼時候吃效果最明顯？",
+                options: ["快感冒初期（剛有感覺時）", "感冒已經好了一半時", "感冒變嚴重到住院時"],
+                correct: 0,
+                explanation: "研究指出，在感冒初期食用接骨木莓，可以縮短約 2 到 4 天的病程，對流感病毒特別有效。"
+            },
+            {
+                question: "川貝枇杷膏之所以能止咳，主要是因為哪種成分？",
+                options: ["蜂蜜的甜味", "枇杷葉的味道", "川貝的生物鹼"],
+                correct: 2,
+                explanation: "真正的川貝含有生物鹼，能幫助喉嚨平滑肌放鬆、麻痺緊縮的肌肉，達到鎮定舒緩與止咳的效果。"
+            },
+            {
+                question: "關於保健食品與藥物的觀念，哪一個比較健康？",
+                options: ["保健食品可以完全取代藥物", "多吃各種保健食品絕對沒壞處", "生病還是要看醫生，保健食品僅供輔助"],
+                correct: 2,
+                explanation: "市售保健食品多數缺乏嚴謹的人體實驗，且法規監管較鬆。身體不適時，專業醫師的診斷與正規藥物才是康復的關鍵。"
+            }
+        ];
 
-        <div className="p-8 md:p-12 space-y-8">
-          <div className="flex justify-between items-center text-gray-400 font-bold text-xl">
-            <span>問題 {currentQuestion + 1} / {questions.length}</span>
-            <span className="text-orange-500">正確得分：{score}</span>
-          </div>
+        let currentState = 'welcome'; // welcome, quiz, result
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let isAnswered = false;
 
-          <h2 className="text-3xl font-bold text-gray-800 leading-tight">
-            {q.question}
-          </h2>
+        const appContainer = document.getElementById('app');
 
-          <div className="space-y-4">
-            {q.options.map((option, index) => (
-              <button
-                key={index}
-                onClick={() => handleAnswer(index)}
-                disabled={showExplanation}
-                className={`w-full text-left p-6 text-2xl font-semibold rounded-2xl border-4 transition-all
-                  ${selectedAnswer === null ? 'border-gray-100 hover:border-orange-200 bg-gray-50' : ''}
-                  ${showExplanation && index === q.correct ? 'border-green-500 bg-green-50 text-green-700' : ''}
-                  ${showExplanation && selectedAnswer === index && index !== q.correct ? 'border-red-400 bg-red-50 text-red-700' : ''}
-                  ${showExplanation && index !== q.correct && selectedAnswer !== index ? 'opacity-50 border-gray-100' : ''}
-                `}
-              >
-                <div className="flex items-center">
-                  <span className="mr-4 w-10 h-10 flex items-center justify-center rounded-full bg-white border-2 border-current">
-                    {String.fromCharCode(65 + index)}
-                  </span>
-                  {option}
-                  {showExplanation && index === q.correct && <CheckCircle2 className="ml-auto text-green-500" />}
-                  {showExplanation && selectedAnswer === index && index !== q.correct && <XCircle className="ml-auto text-red-400" />}
+        function render() {
+            if (currentState === 'welcome') {
+                renderWelcome();
+            } else if (currentState === 'quiz') {
+                renderQuiz();
+            } else if (currentState === 'result') {
+                renderResult();
+            }
+            // 重新初始化圖示
+            lucide.createIcons();
+        }
+
+        function renderWelcome() {
+            appContainer.innerHTML = `
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 text-center space-y-8 fade-in">
+                    <div class="inline-block bg-orange-100 p-6 rounded-full text-orange-500">
+                        <i data-lucide="heart-pulse" size="80" style="width: 80px; height: 80px;"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-800">感冒保健知識大挑戰</h1>
+                    <p class="text-2xl text-gray-600 leading-relaxed">
+                        阿淇博士告訴我們，有些偏方是真的有道理的！<br>
+                        快來測試看看，您的感冒保健知識拿幾分？
+                    </p>
+                    <button onclick="startQuiz()" class="bg-orange-500 hover:bg-orange-600 text-white text-3xl font-bold py-6 px-16 rounded-full shadow-lg transition-transform hover:scale-105 active:scale-95">
+                        開始挑戰
+                    </button>
                 </div>
-              </button>
-            ))}
-          </div>
+            `;
+        }
 
-          {showExplanation && (
-            <div className="mt-8 p-6 bg-blue-50 rounded-2xl border-l-8 border-blue-400 animate-in fade-in slide-in-from-bottom-4">
-              <div className="flex items-start">
-                <Lightbulb className="text-blue-500 mr-3 mt-1 shrink-0" size={32} />
-                <div>
-                  <h4 className="text-xl font-bold text-blue-800 mb-2">博士小提醒：</h4>
-                  <p className="text-xl text-blue-700 leading-relaxed">
-                    {q.explanation}
-                  </p>
+        function renderQuiz() {
+            const q = questions[currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+
+            appContainer.innerHTML = `
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden fade-in">
+                    <!-- 進度條 -->
+                    <div class="bg-gray-100 h-4 w-full">
+                        <div class="bg-orange-500 h-full transition-all duration-500" style="width: ${progress}%"></div>
+                    </div>
+
+                    <div class="p-8 md:p-12 space-y-8">
+                        <div class="flex justify-between items-center text-gray-400 font-bold text-xl">
+                            <span>問題 ${currentQuestionIndex + 1} / ${questions.length}</span>
+                            <span class="text-orange-500">目前得分：${score}</span>
+                        </div>
+
+                        <h2 class="text-3xl font-bold text-gray-800 leading-tight">${q.question}</h2>
+
+                        <div class="space-y-4">
+                            ${q.options.map((option, index) => {
+                                let btnClass = "border-gray-100 hover:border-orange-200 bg-gray-50";
+                                if (isAnswered) {
+                                    if (index === q.correct) {
+                                        btnClass = "border-green-500 bg-green-50 text-green-700";
+                                    } else if (selectedAnswer === index) {
+                                        btnClass = "border-red-400 bg-red-50 text-red-700";
+                                    } else {
+                                        btnClass = "opacity-50 border-gray-100";
+                                    }
+                                }
+
+                                return `
+                                    <button onclick="handleSelect(${index})" ${isAnswered ? 'disabled' : ''} class="w-full text-left p-6 text-2xl font-semibold rounded-2xl border-4 transition-all btn-option flex items-center ${btnClass}">
+                                        <span class="mr-4 w-10 h-10 flex items-center justify-center rounded-full bg-white border-2 border-current font-bold">
+                                            ${String.fromCharCode(65 + index)}
+                                        </span>
+                                        ${option}
+                                        ${isAnswered && index === q.correct ? '<i data-lucide="check-circle-2" class="ml-auto text-green-500"></i>' : ''}
+                                        ${isAnswered && selectedAnswer === index && index !== q.correct ? '<i data-lucide="x-circle" class="ml-auto text-red-400"></i>' : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${isAnswered ? `
+                            <div class="mt-8 p-6 bg-blue-50 rounded-2xl border-l-8 border-blue-400 animate-in fade-in">
+                                <div class="flex items-start">
+                                    <div class="text-blue-500 mr-3 mt-1 shrink-0">
+                                        <i data-lucide="lightbulb" size="32"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-bold text-blue-800 mb-2">博士小提醒：</h4>
+                                        <p class="text-xl text-blue-700 leading-relaxed">${q.explanation}</p>
+                                    </div>
+                                </div>
+                                <button onclick="handleNext()" class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 px-8 rounded-2xl text-2xl flex items-center justify-center transition-colors shadow-md">
+                                    ${currentQuestionIndex === questions.length - 1 ? '觀看最後成果' : '下一題'}
+                                    <i data-lucide="chevron-right" class="ml-2"></i>
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
                 </div>
-              </div>
-              <button
-                onClick={nextQuestion}
-                className="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-xl text-xl flex items-center justify-center transition-colors"
-              >
-                {currentQuestion === questions.length - 1 ? "看最後結果" : "下一題"}
-                <ChevronRight className="ml-2" />
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  };
+            `;
+        }
 
-  const ResultScreen = () => {
-    const isPassing = score >= 4;
-    return (
-      <div className="flex flex-col items-center p-8 bg-white rounded-3xl shadow-xl max-w-2xl text-center space-y-8">
-        <h2 className="text-4xl font-bold text-gray-800">測驗結束！</h2>
-        
-        <div className="relative">
-          <svg className="w-48 h-48">
-            <circle className="text-gray-200" strokeWidth="12" stroke="currentColor" fill="transparent" r="80" cx="96" cy="96" />
-            <circle className="text-orange-500" strokeWidth="12" strokeDasharray={502} strokeDashoffset={502 - (502 * score) / questions.length} strokeLinecap="round" stroke="currentColor" fill="transparent" r="80" cx="96" cy="96" />
-          </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-5xl font-bold text-gray-800">{Math.round((score/questions.length)*100)}</span>
-            <span className="text-xl text-gray-500">總分</span>
-          </div>
-        </div>
+        function renderResult() {
+            const isPassing = score >= 4;
+            const percentage = Math.round((score / questions.length) * 100);
+            const dashOffset = 502 - (502 * score) / questions.length;
 
-        <div className="space-y-4">
-          <h3 className="text-3xl font-bold text-orange-600">
-            {isPassing ? "太厲害了！您是保健達人！" : "沒關係！多看解析學更快！"}
-          </h3>
-          <p className="text-2xl text-gray-600 leading-relaxed">
-            您答對了 {score} 題（共 {questions.length} 題）
-          </p>
-        </div>
+            appContainer.innerHTML = `
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 flex flex-col items-center text-center space-y-8 fade-in">
+                    <h2 class="text-4xl font-bold text-gray-800">測驗結束！</h2>
+                    
+                    <div class="relative w-48 h-48">
+                        <svg class="w-full h-full transform -rotate-90">
+                            <circle class="text-gray-200" stroke-width="12" stroke="currentColor" fill="transparent" r="80" cx="96" cy="96" />
+                            <circle class="text-orange-500" stroke-width="12" stroke-dasharray="502" stroke-dashoffset="${dashOffset}" stroke-linecap="round" stroke="currentColor" fill="transparent" r="80" cx="96" cy="96" />
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="text-5xl font-bold text-gray-800">${percentage}</span>
+                            <span class="text-xl text-gray-500">總分</span>
+                        </div>
+                    </div>
 
-        <div className="bg-green-50 p-6 rounded-2xl text-left w-full space-y-4">
-          <h4 className="text-xl font-bold text-green-800 flex items-center">
-            <CheckCircle2 className="mr-2" /> 給長輩的健康小結：
-          </h4>
-          <ul className="text-lg text-green-700 space-y-2 list-disc list-inside">
-            <li><strong>生吃最有力：</strong> 蔥薑蒜盡量生吃，保留抗病毒成分。</li>
-            <li><strong>蜂蜜要選對：</strong> 喉嚨痛選麥盧卡，有 MGO 標章更有效。</li>
-            <li><strong>不隨意進補：</strong> 保健食品不是藥，均衡飲食、充足睡眠最重要。</li>
-            <li><strong>及時就醫：</strong> 台灣醫療很方便，生病嚴重一定要看醫生喔！</li>
-          </ul>
-        </div>
+                    <div class="space-y-4">
+                        <h3 class="text-3xl md:text-4xl font-bold text-orange-600">
+                            ${isPassing ? "太厲害了！您是保健達人！" : "沒關係！多看解析學更快！"}
+                        </h3>
+                        <p class="text-2xl text-gray-600">您答對了 ${score} 題（共 ${questions.length} 題）</p>
+                    </div>
 
-        <button 
-          onClick={restartGame}
-          className="flex items-center justify-center bg-gray-800 hover:bg-black text-white text-xl font-bold py-4 px-10 rounded-full transition-transform active:scale-95"
-        >
-          <RefreshCw className="mr-2" size={24} /> 重新挑戰
-        </button>
-      </div>
-    );
-  };
+                    <div class="bg-green-50 p-6 rounded-3xl text-left w-full space-y-4">
+                        <h4 class="text-2xl font-bold text-green-800 flex items-center">
+                            <i data-lucide="check-circle-2" class="mr-2"></i> 給長輩的健康小結：
+                        </h4>
+                        <ul class="text-xl text-green-700 space-y-3 list-inside list-disc">
+                            <li><strong>生吃最有力：</strong> 蔥薑蒜盡量生吃，保留抗病毒成分。</li>
+                            <li><strong>蜂蜜要選對：</strong> 喉嚨痛選麥盧卡，有 MGO 標章更有效。</li>
+                            <li><strong>不隨意進補：</strong> 保健食品不是藥，均衡飲食、充足睡眠最重要。</li>
+                            <li><strong>及時就醫：</strong> 台灣醫療很方便，生病嚴重一定要看醫生喔！</li>
+                        </ul>
+                    </div>
 
-  return (
-    <div className="min-h-screen bg-orange-50 flex items-center justify-center p-4 font-sans">
-      {gameState === 'welcome' && <WelcomeScreen />}
-      {gameState === 'quiz' && <QuizScreen />}
-      {gameState === 'result' && <ResultScreen />}
-    </div>
-  );
-};
+                    <button onclick="restart()" class="flex items-center justify-center bg-gray-800 hover:bg-black text-white text-2xl font-bold py-5 px-12 rounded-full transition-transform active:scale-95 shadow-lg">
+                        <i data-lucide="refresh-cw" class="mr-2"></i> 重新挑戰
+                    </button>
+                </div>
+            `;
+        }
 
-export default App;
+        // 動作處理
+        function startQuiz() {
+            currentState = 'quiz';
+            render();
+        }
+
+        function handleSelect(index) {
+            if (isAnswered) return;
+            selectedAnswer = index;
+            isAnswered = true;
+            if (index === questions[currentQuestionIndex].correct) {
+                score++;
+            }
+            render();
+        }
+
+        function handleNext() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                selectedAnswer = null;
+                isAnswered = false;
+                render();
+            } else {
+                currentState = 'result';
+                render();
+            }
+        }
+
+        function restart() {
+            currentState = 'welcome';
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedAnswer = null;
+            isAnswered = false;
+            render();
+        }
+
+        // 初始渲染
+        render();
+    </script>
+</body>
+</html>
